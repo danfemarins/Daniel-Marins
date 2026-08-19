@@ -42,7 +42,7 @@ export const Technologies: React.FC = () => {
   };
 
   return (
-    <section id="technologies" className="section-padding bg-black relative">
+    <section id="technologies" className="section-padding bg-transparent transition-colors duration-300 relative">
       <div className="container mx-auto px-6">
         {/* Header */}
         <div
@@ -51,11 +51,11 @@ export const Technologies: React.FC = () => {
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <p className="font-mono text-sm text-amber-500/70 mb-3 tracking-wider uppercase">
+          <p className="font-mono text-sm text-amber-600 dark:text-amber-500/70 mb-3 tracking-wider uppercase">
             cat /proc/skills
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">{t('technologies.title')}</h2>
-          <p className="text-amber-500 font-mono">{t('technologies.subtitle')}</p>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">{t('technologies.title')}</h2>
+          <p className="text-amber-600 dark:text-amber-500 font-mono">{t('technologies.subtitle')}</p>
         </div>
 
         {/* Tech Grid */}
@@ -63,7 +63,7 @@ export const Technologies: React.FC = () => {
           {categories.map((cat, catIndex) => (
             <div
               key={cat.key}
-              className={`bg-gray-900/50 rounded-2xl p-6 border border-white/5 hover:border-amber-500/20 transition-all duration-500 ${
+              className={`bg-white dark:bg-gray-900/50 rounded-2xl p-6 border border-slate-200 dark:border-white/5 hover:border-amber-500/30 transition-all duration-500 shadow-md dark:shadow-none ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
               style={{ transitionDelay: `${catIndex * 100}ms` }}
@@ -74,8 +74,8 @@ export const Technologies: React.FC = () => {
                   {cat.icon}
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">{categoryLabels[cat.key]}</h3>
-                  <p className="text-[11px] font-mono text-amber-500/60">{cat.techs.length} tools</p>
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">{categoryLabels[cat.key]}</h3>
+                  <p className="text-[11px] font-mono text-amber-600 dark:text-amber-500/60">{cat.techs.length} tools</p>
                 </div>
               </div>
 
@@ -84,10 +84,10 @@ export const Technologies: React.FC = () => {
                 {cat.techs.map((tech) => (
                   <div
                     key={tech}
-                    className="flex items-center gap-2.5 px-3 py-2 bg-white/[0.02] rounded-lg hover:bg-white/[0.05] transition-colors group"
+                    className="flex items-center gap-2.5 px-3 py-2 bg-slate-100/70 dark:bg-white/[0.02] rounded-lg hover:bg-slate-200/70 dark:hover:bg-white/[0.05] transition-colors group"
                   >
                     <div className={`w-1.5 h-1.5 rounded-full bg-gradient-to-r ${cat.color}`} />
-                    <span className="text-sm text-gray-300 group-hover:text-white transition-colors">{tech}</span>
+                    <span className="text-sm text-slate-700 dark:text-gray-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">{tech}</span>
                   </div>
                 ))}
               </div>
@@ -99,17 +99,17 @@ export const Technologies: React.FC = () => {
         <div className={`mt-12 text-center transition-all duration-700 delay-500 ${
           isVisible ? 'opacity-100' : 'opacity-0'
         }`}>
-          <div className="inline-flex items-center gap-8 px-8 py-4 bg-white/[0.02] rounded-full border border-white/5">
+          <div className="inline-flex items-center gap-8 px-8 py-4 bg-white dark:bg-white/[0.02] rounded-full border border-slate-200 dark:border-white/5 shadow-sm dark:shadow-none">
             {[
               { value: '20+', label: language === 'pt' ? 'Tecnologias' : 'Technologies' },
               { value: '2+', label: language === 'pt' ? 'Anos Exp.' : 'Years Exp.' },
               { value: '4', label: language === 'pt' ? 'Especialidades' : 'Specialties' }
             ].map((stat, i) => (
               <React.Fragment key={stat.label}>
-                {i > 0 && <div className="w-px h-8 bg-white/10" />}
+                {i > 0 && <div className="w-px h-8 bg-slate-200 dark:bg-white/10" />}
                 <div className="text-center">
-                  <div className="text-xl font-bold text-amber-500">{stat.value}</div>
-                  <div className="text-[11px] font-mono text-gray-500">{stat.label}</div>
+                  <div className="text-xl font-bold text-amber-600 dark:text-amber-500">{stat.value}</div>
+                  <div className="text-[11px] font-mono text-slate-500 dark:text-gray-500">{stat.label}</div>
                 </div>
               </React.Fragment>
             ))}

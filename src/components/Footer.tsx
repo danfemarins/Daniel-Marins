@@ -10,13 +10,13 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="bg-black border-t border-white/5 py-8">
+    <footer className="bg-slate-100/60 dark:bg-black/40 border-t border-slate-200 dark:border-white/5 py-8 transition-colors duration-300 backdrop-blur-md">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           {/* Left */}
           <div className="text-center md:text-left">
-            <p className="text-sm font-bold text-white">Daniel Felipe</p>
-            <p className="text-xs text-gray-600 font-mono mt-1">
+            <p className="text-sm font-bold text-slate-900 dark:text-white">Daniel Felipe</p>
+            <p className="text-xs text-slate-500 dark:text-gray-600 font-mono mt-1">
               © {new Date().getFullYear()} · Todos os direitos reservados
             </p>
           </div>
@@ -31,7 +31,7 @@ export const Footer: React.FC = () => {
               <button
                 key={key}
                 onClick={() => scrollToSection(id)}
-                className="text-xs text-gray-500 hover:text-amber-500 transition-colors font-mono"
+                className="text-xs text-slate-600 dark:text-gray-500 hover:text-amber-600 dark:hover:text-amber-500 transition-colors font-mono"
               >
                 {t(`nav.${key}`)}
               </button>
@@ -51,7 +51,7 @@ export const Footer: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="p-2 text-gray-600 hover:text-amber-500 transition-colors"
+                className="p-2 text-slate-600 dark:text-gray-500 hover:text-amber-600 dark:hover:text-amber-500 transition-colors"
               >
                 {s.icon}
               </a>

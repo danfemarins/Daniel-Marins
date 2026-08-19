@@ -47,7 +47,7 @@ export const Services: React.FC = () => {
   ];
 
   return (
-    <section id="services" className="section-padding bg-gray-950 relative">
+    <section id="services" className="section-padding bg-transparent transition-colors duration-300 relative">
       <div className="container mx-auto px-6">
         {/* Header */}
         <div
@@ -56,11 +56,11 @@ export const Services: React.FC = () => {
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
           }`}
         >
-          <p className="font-mono text-sm text-amber-500/70 mb-3 tracking-wider uppercase">
+          <p className="font-mono text-sm text-amber-600 dark:text-amber-500/70 mb-3 tracking-wider uppercase">
             systemctl list-units --type=service
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">{t('services.title')}</h2>
-          <p className="text-amber-500 font-mono">{t('services.subtitle')}</p>
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">{t('services.title')}</h2>
+          <p className="text-amber-600 dark:text-amber-500 font-mono">{t('services.subtitle')}</p>
         </div>
 
         {/* Services Grid */}
@@ -68,7 +68,7 @@ export const Services: React.FC = () => {
           {services.map((service, index) => (
             <div
               key={index}
-              className={`group bg-gray-900/50 rounded-2xl p-6 border border-white/5 hover:border-amber-500/20 transition-all duration-500 hover:-translate-y-1 ${
+              className={`group bg-white dark:bg-gray-900/50 rounded-2xl p-6 border border-slate-200 dark:border-white/5 hover:border-amber-500/30 transition-all duration-500 hover:-translate-y-1 shadow-md dark:shadow-none ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
               style={{ transitionDelay: `${index * 80}ms` }}
@@ -78,14 +78,14 @@ export const Services: React.FC = () => {
                 {service.icon}
               </div>
 
-              <h3 className="text-lg font-bold text-white mb-2 group-hover:text-amber-500 transition-colors">
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-500 transition-colors">
                 {service.title}
               </h3>
-              <p className="text-gray-400 text-sm leading-relaxed mb-4">{service.description}</p>
+              <p className="text-slate-600 dark:text-gray-400 text-sm leading-relaxed mb-4">{service.description}</p>
 
               <div className="flex items-center gap-2 text-xs font-mono">
                 <div className="status-dot" style={{ width: '6px', height: '6px' }} />
-                <span className="text-emerald-500">{language === 'pt' ? 'DISPONÍVEL' : 'AVAILABLE'}</span>
+                <span className="text-emerald-600 dark:text-emerald-500">{language === 'pt' ? 'DISPONÍVEL' : 'AVAILABLE'}</span>
               </div>
             </div>
           ))}
@@ -95,12 +95,12 @@ export const Services: React.FC = () => {
         <div className={`text-center mt-12 transition-all duration-700 delay-500 ${
           isVisible ? 'opacity-100' : 'opacity-0'
         }`}>
-          <div className="inline-flex items-center gap-4 px-6 py-3 bg-white/[0.02] rounded-full border border-white/5 text-xs font-mono text-gray-500">
+          <div className="inline-flex items-center gap-4 px-6 py-3 bg-white dark:bg-white/[0.02] rounded-full border border-slate-200 dark:border-white/5 text-xs font-mono text-slate-600 dark:text-gray-500 shadow-sm dark:shadow-none">
             <span className="flex items-center gap-2">
               <div className="status-dot" style={{ width: '6px', height: '6px' }} />
               {language === 'pt' ? 'Todos os serviços operacionais' : 'All services operational'}
             </span>
-            <div className="w-px h-4 bg-white/10" />
+            <div className="w-px h-4 bg-slate-300 dark:bg-white/10" />
             <span>{language === 'pt' ? 'Resposta em 24h' : 'Response in 24h'}</span>
           </div>
         </div>
