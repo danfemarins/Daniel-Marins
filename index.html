@@ -1,68 +1,357 @@
 <!doctype html>
-<html lang="pt-BR" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Daniel Felipe" />
-    <meta name="theme-color" content="#f59e0b" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Daniel Felipe — Especialista DevSecOps e Cybersecurity. Python, React, TypeScript, automação, pentest e infraestrutura cloud." />
-    <meta name="keywords" content="DevSecOps, Python, JavaScript, React, MySQL, Segurança da Informação, Desenvolvimento Seguro, Automação, TypeScript, Cybersecurity, Pentest" />
-    <meta name="author" content="Daniel Felipe" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://danielfelipe.dev/" />
+<html lang="pt-BR" data-theme="ciano">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Daniel Felipe // DevSecOps</title>
+  <meta name="description" content="Daniel Felipe, engenheiro DevSecOps no Rio de Janeiro. Segurança ofensiva e defensiva, cloud, CI/CD e automação com IA." />
+  <meta name="theme-color" content="#05060a" />
+  <meta property="og:title" content="Daniel Felipe // DevSecOps" />
+  <meta property="og:description" content="Construo e protejo sistemas em produção: cloud, CI/CD, testes de intrusão e automação com IA." />
+  <meta property="og:image" content="/img/daniel.webp" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="/img/face-map.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <!-- ============ BOOT ============ -->
+  <div class="boot" id="boot" role="dialog" aria-modal="true" aria-label="Iniciar sessão">
+    <div class="boot-gate" id="boot-gate">
+      <pre class="boot-logo" aria-hidden="true">██████╗ ███████╗      ██████╗ ███████╗
+██╔══██╗██╔════╝     ██╔═══██╗██╔════╝
+██║  ██║█████╗ █████╗██║   ██║███████╗
+██║  ██║██╔══╝ ╚════╝██║   ██║╚════██║
+██████╔╝██║          ╚██████╔╝███████║
+╚═════╝ ╚═╝           ╚═════╝ ╚══════╝</pre>
+      <p class="boot-sub">DF-OS v3.0 · portfólio de Daniel Felipe · DevSecOps</p>
+      <p class="boot-q">Iniciar sessão com efeitos sonoros?</p>
+      <div class="boot-actions">
+        <button class="btn btn-neon" type="button" data-sound="1"><kbd>S</kbd> com som</button>
+        <button class="btn btn-ghost" type="button" data-sound="0"><kbd>N</kbd> sem som</button>
+      </div>
+      <p class="boot-tip">dica: pressione <kbd>~</kbd> a qualquer momento para abrir o console</p>
+    </div>
+    <pre class="boot-log" id="boot-log" aria-live="polite"></pre>
+    <p class="boot-granted" id="boot-granted" data-text="ACESSO CONCEDIDO">ACESSO CONCEDIDO</p>
+  </div>
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Daniel Felipe — DevSecOps & Cybersecurity" />
-    <meta property="og:description" content="Especialista em segurança ofensiva e defensiva, DevOps, automação e desenvolvimento seguro." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://danielfelipe.dev" />
-    <meta property="og:image" content="https://danielfelipe.dev/assets/img/favicon.png" />
-    <meta property="og:locale" content="pt_BR" />
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="crt" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><span></span></div>
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Daniel Felipe — DevSecOps & Cybersecurity" />
-    <meta name="twitter:description" content="Especialista em segurança ofensiva e defensiva, DevOps, automação e desenvolvimento seguro." />
-    <meta name="twitter:image" content="https://danielfelipe.dev/assets/img/favicon.png" />
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="logo" href="#inicio" aria-label="Início"><span class="logo-mark">DF</span><span class="logo-txt">//OS</span></a>
+    <nav class="tabs" id="tabs" aria-label="Seções">
+      <a href="#sobre" data-sfx><i>01</i>sobre</a>
+      <a href="#experiencia" data-sfx><i>02</i>experiência</a>
+      <a href="#projetos" data-sfx><i>03</i>projetos</a>
+      <a href="#github" data-sfx><i>04</i>github</a>
+      <a href="#competencias" data-sfx><i>05</i>skills</a>
+      <a href="#terminal" data-sfx><i>06</i>terminal</a>
+      <a href="#contato" data-sfx><i>07</i>contato</a>
+    </nav>
+    <div class="nav-end">
+      <button class="icon-btn" id="sound-btn" type="button" aria-pressed="false" aria-label="Ligar som" data-sfx>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="icon-lbl" id="sound-lbl">som off</span>
+      </button>
+      <button class="icon-btn" type="button" data-open-console aria-label="Abrir console" data-sfx><span class="prompt-ico">&gt;_</span></button>
+      <button class="icon-btn burger" id="burger" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
 
-    <title>Daniel Felipe — DevSecOps & Cybersecurity Specialist</title>
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" data-scene="inicio">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="ps"><span class="ps1">daniel@df-os:~$</span> <span id="hero-cmd"></span><i class="caret"></i></p>
+          <h1 class="hero-name">
+            <span class="glitch" data-text="DANIEL"><span data-decrypt>DANIEL</span></span>
+            <span class="glitch alt" data-text="FELIPE"><span data-decrypt>FELIPE</span></span>
+          </h1>
+          <p class="role"><span class="role-tag">&gt;</span> <span id="role">DevSecOps Engineer</span><i class="caret"></i></p>
+          <p class="lede">Construo e protejo sistemas em produção: infraestrutura em nuvem, pipelines CI/CD, testes de intrusão e automações com IA. Hoje lidero a equipe técnica da GPS Rotas.</p>
+          <div class="cta">
+            <a class="btn btn-neon" href="#projetos" data-sfx>ver projetos</a>
+            <button class="btn btn-ghost" type="button" data-open-console data-sfx>&gt;_ abrir console</button>
+          </div>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/daniel-felipe-8122711b9" target="_blank" rel="noopener" aria-label="LinkedIn" data-sfx>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.84 0-2.12 1.43-2.12 2.9V21H9z"/></svg> linkedin
+            </a>
+            <a href="https://github.com/danfemarins" target="_blank" rel="noopener" aria-label="GitHub" data-sfx>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 00.5 12a11.5 11.5 0 007.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0023.5 12 11.5 11.5 0 0012 .5z"/></svg> github
+            </a>
+          </div>
+        </div>
+        <aside class="face-hud" aria-hidden="true">
+          <p class="fh-title">FACE_ID // scan</p>
+          <p><span>alvo</span><b>DANIEL_FELIPE</b></p>
+          <p><span>match</span><b id="match">00.0%</b></p>
+          <p><span>acesso</span><b class="pink">ROOT</b></p>
+          <p><span>local</span><b>RJ · <i id="clock">--:--</i></b></p>
+        </aside>
+      </div>
+      <p class="hero-hint"><span class="hint-fine">[ clique no rosto para escanear · arraste para girar ]</span><span class="hint-touch">[ toque no rosto para escanear ]</span></p>
+      <a class="scroll-cue" href="#sobre" aria-label="Rolar para baixo" data-sfx><span>scroll</span><i></i></a>
+    </section>
 
-    <!-- Fonts (optimized) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+    <!-- ============ SOBRE ============ -->
+    <section class="section" id="sobre" data-scene="sobre">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="cmd"><span class="ps1">daniel@df-os:~$</span> <span class="typed" data-cmd="cat ./sobre.md"></span><i class="caret"></i></p>
+          <h2 class="sec-title"><span class="idx">01</span><span data-decrypt>Sobre</span></h2>
+        </header>
+        <div class="sec-out about">
+          <figure class="dossier panel">
+            <img src="/img/daniel-sm.webp" srcset="/img/daniel-sm.webp 480w, /img/daniel.webp 720w" sizes="(max-width: 760px) 86vw, 340px" width="480" height="600" alt="Daniel Felipe, de óculos e camisa verde, sorrindo em um escritório" loading="lazy" />
+            <span class="face-box" aria-hidden="true"><em>DANIEL_FELIPE 99.7%</em></span>
+            <span class="scanbar" aria-hidden="true"></span>
+            <figcaption><span>ID Ath0m</span><span class="ok">● verificado</span></figcaption>
+          </figure>
+          <div class="about-text">
+            <p class="lead">Sou formado em <b>Defesa Cibernética</b> e trabalho onde desenvolvimento, operações e segurança se encontram. Hoje sou <b>Líder Técnico na GPS Rotas</b>, onde desenvolvo produtos como o Genesis Recon e o Portal Genesis RS.</p>
+            <p>Meu foco é segurança desde o primeiro commit: pipelines com verificações automáticas, servidores endurecidos, testes de intrusão e automações que tiram trabalho repetitivo do time. Também participo do Comitê Público do IDCiber, contribuindo para políticas de segurança cibernética.</p>
+            <dl class="kv panel">
+              <div><dt>função</dt><dd>Líder Técnico · GPS Rotas</dd></div>
+              <div><dt>formação</dt><dd>Defesa Cibernética</dd></div>
+              <div><dt>foco</dt><dd>DevSecOps · Cloud · Pentest · IA</dd></div>
+              <div><dt>base</dt><dd>Rio de Janeiro, BR</dd></div>
+              <div><dt>status</dt><dd class="ok">● aberto a oportunidades</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Daniel Felipe",
-      "url": "https://danielfelipe.dev",
-      "image": "https://danielfelipe.dev/assets/img/favicon.png",
-      "jobTitle": "DevSecOps Specialist",
-      "description": "Especialista em DevSecOps, Cybersecurity, Python, React e automação.",
-      "knowsAbout": ["DevSecOps", "Cybersecurity", "Python", "React", "TypeScript", "Docker", "Kubernetes", "Pentest"],
-      "sameAs": [
-        "https://github.com/danfemarins",
-        "https://www.linkedin.com/in/daniel-felipe-8122711b9"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Rio de Janeiro",
-        "addressCountry": "BR"
-      }
-    }
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    <!-- ============ EXPERIÊNCIA ============ -->
+    <section class="section" id="experiencia" data-scene="experiencia">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="cmd"><span class="ps1">daniel@df-os:~$</span> <span class="typed" data-cmd="git log --graph carreira"></span><i class="caret"></i></p>
+          <h2 class="sec-title"><span class="idx">02</span><span data-decrypt>Experiência</span></h2>
+        </header>
+        <ol class="sec-out gitlog">
+          <li class="commit head">
+            <p class="c-top"><span class="hash">a3f9c21</span><span class="ref">HEAD → atual</span><span class="c-date">2025 — hoje</span></p>
+            <h3>Líder Técnico <span class="at">@ GPS Rotas</span></h3>
+            <p class="c-msg">Liderança técnica e gestão de equipe no desenvolvimento dos produtos da empresa: visão computacional, plataformas web e automações com IA.</p>
+          </li>
+          <li class="commit head">
+            <p class="c-top"><span class="hash">7be1d04</span><span class="ref">atual</span><span class="c-date">2025 — hoje</span></p>
+            <h3>Membro do Comitê Público <span class="at">@ IDCiber</span></h3>
+            <p class="c-msg">Contribuição para a construção de políticas de segurança cibernética.</p>
+          </li>
+          <li class="commit">
+            <p class="c-top"><span class="hash">19c0e8f</span><span class="c-date">2023 — 2024</span></p>
+            <h3>Analista Cloud <span class="at">@ GPS Rotas Seguras</span></h3>
+            <p class="c-msg">Gestão de infraestrutura em nuvem e automação de rotinas operacionais.</p>
+          </li>
+          <li class="commit root">
+            <p class="c-top"><span class="hash">0d3f001</span><span class="ref">init</span></p>
+            <h3>Formação em Defesa Cibernética</h3>
+            <p class="c-msg">Base em segurança ofensiva e defensiva, redes e análise de vulnerabilidades.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PROJETOS ============ -->
+    <section class="section" id="projetos" data-scene="projetos">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="cmd"><span class="ps1">daniel@df-os:~$</span> <span class="typed" data-cmd="ls -la ./projetos"></span><i class="caret"></i></p>
+          <h2 class="sec-title"><span class="idx">03</span><span data-decrypt>Projetos</span></h2>
+        </header>
+        <div class="sec-out cases">
+          <article class="case panel" data-sfx>
+            <div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><b>https://</b>genesisrecon.com.br</span><span class="live">● live</span></div>
+            <div class="case-img" style="--img:url(/img/genesisrecon.webp)">
+              <img src="/img/genesisrecon.webp" width="792" height="450" loading="lazy" alt="Página inicial do Genesis Recon com a detecção de arma destacada" />
+            </div>
+            <div class="case-body">
+              <p class="case-meta"><span class="st ok">● PROD</span><span>case_01</span></p>
+              <h3>Genesis Recon</h3>
+              <p class="case-tag">Detecção de armas com IA em tempo real</p>
+              <p>Sistema de visão computacional que analisa vídeo ao vivo, identifica armas de fogo e gera alertas para segurança urbana e monitoramento inteligente.</p>
+              <ul class="tags"><li>python</li><li>opencv</li><li>tensorflow</li><li>react</li></ul>
+              <a class="case-link" href="https://genesisrecon.com.br/" target="_blank" rel="noopener" data-sfx>./abrir genesisrecon.com.br</a>
+            </div>
+          </article>
+          <article class="case panel" data-sfx>
+            <div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><b>http://</b>localhost:3000/painel-recon</span><span class="lock">em dev</span></div>
+            <div class="case-img" style="--img:url(/img/painelrecon-sm.webp)">
+              <img src="/img/painelrecon-sm.webp" srcset="/img/painelrecon-sm.webp 800w, /img/painelrecon.webp 1600w" sizes="(max-width: 960px) 92vw, 46vw" width="800" height="398" loading="lazy" alt="Tela de login do Painel Recon" />
+            </div>
+            <div class="case-body">
+              <p class="case-meta"><span class="st warn">● DEV</span><span>case_02</span></p>
+              <h3>Painel Recon</h3>
+              <p class="case-tag">Gestão de dispositivos IoT</p>
+              <p>Plataforma para monitorar os dispositivos com o Genesis Recon instalado: saúde do hardware, conexões seguras e status de cada unidade.</p>
+              <ul class="tags"><li>next.js</li><li>typescript</li><li>mongodb</li><li>mapbox</li></ul>
+            </div>
+          </article>
+          <article class="case panel" data-sfx>
+            <div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><b>n8n://</b>workflows/genesis-chatbot</span><span class="live">● ativo</span></div>
+            <div class="case-img" style="--img:url(/img/chatbot-sm.webp)">
+              <img src="/img/chatbot-sm.webp" srcset="/img/chatbot-sm.webp 800w, /img/chatbot.webp 1600w" sizes="(max-width: 960px) 92vw, 46vw" width="800" height="401" loading="lazy" alt="Fluxo do chatbot no n8n com agente Gemini" />
+            </div>
+            <div class="case-body">
+              <p class="case-meta"><span class="st ok">● PROD</span><span>case_03</span></p>
+              <h3>Genesis Chatbot IA</h3>
+              <p class="case-tag">Atendimento automatizado no WhatsApp</p>
+              <p>Fluxo em n8n que direciona cada pergunta para a consulta certa no Supabase e usa o Gemini para responder com contexto sobre cada produto.</p>
+              <ul class="tags"><li>n8n</li><li>gemini</li><li>supabase</li><li>react</li></ul>
+            </div>
+          </article>
+          <article class="case panel" data-sfx>
+            <div class="win-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url"><b>https://</b>portalgenesisrs.com.br</span><span class="live">● live</span></div>
+            <div class="case-img" style="--img:url(/img/portalgenesisrs-sm.webp)">
+              <img src="/img/portalgenesisrs-sm.webp" srcset="/img/portalgenesisrs-sm.webp 800w, /img/portalgenesisrs.webp 1600w" sizes="(max-width: 960px) 92vw, 46vw" width="800" height="370" loading="lazy" alt="Página inicial do Portal Genesis RS" />
+            </div>
+            <div class="case-body">
+              <p class="case-meta"><span class="st ok">● PROD</span><span>case_04</span></p>
+              <h3>Portal Genesis RS</h3>
+              <p class="case-tag">Portal institucional e de produtos</p>
+              <p>Reúne as soluções da empresa em um só lugar: vitrine de produtos, blog, console de APIs e chatbot com IA integrado.</p>
+              <ul class="tags"><li>react</li><li>next.js</li><li>supabase</li><li>n8n</li></ul>
+              <a class="case-link" href="https://portalgenesisrs.com.br/" target="_blank" rel="noopener" data-sfx>./abrir portalgenesisrs.com.br</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GITHUB ============ -->
+    <section class="section" id="github" data-scene="github">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="cmd"><span class="ps1">daniel@df-os:~$</span> <span class="typed" data-cmd="gh repo list danfemarins"></span><i class="caret"></i></p>
+          <h2 class="sec-title"><span class="idx">04</span><span data-decrypt>Código aberto</span></h2>
+        </header>
+        <div class="sec-out">
+          <div class="repos panel" role="table" aria-label="Repositórios">
+            <div class="repo repo-head" role="row"><span role="columnheader">repositório</span><span role="columnheader">descrição</span><span role="columnheader">linguagem</span></div>
+            <a class="repo" role="row" href="https://github.com/danfemarins/OSINT" target="_blank" rel="noopener" data-sfx><span class="r-name">OSINT</span><span class="r-desc">coleta de informações em fontes abertas</span><span class="r-lang"><i class="py"></i>python</span></a>
+            <a class="repo" role="row" href="https://github.com/danfemarins/face_recognition" target="_blank" rel="noopener" data-sfx><span class="r-name">face_recognition</span><span class="r-desc">reconhecimento facial com visão computacional</span><span class="r-lang"><i class="py"></i>python</span></a>
+            <a class="repo" role="row" href="https://github.com/danfemarins/command_voice_aws_service" target="_blank" rel="noopener" data-sfx><span class="r-name">command_voice_aws_service</span><span class="r-desc">comandos de voz integrados a serviços da AWS</span><span class="r-lang"><i class="py"></i>python</span></a>
+            <a class="repo" role="row" href="https://github.com/danfemarins/translate" target="_blank" rel="noopener" data-sfx><span class="r-name">translate</span><span class="r-desc">conversão de voz para texto e tradução</span><span class="r-lang"><i class="py"></i>python</span></a>
+            <a class="repo" role="row" href="https://github.com/danfemarins/imobi-site" target="_blank" rel="noopener" data-sfx><span class="r-name">imobi-site</span><span class="r-desc">site imobiliário publicado na Vercel</span><span class="r-lang"><i class="ts"></i>typescript</span></a>
+          </div>
+          <a class="btn btn-ghost gh-all" href="https://github.com/danfemarins" target="_blank" rel="noopener" data-sfx>ver todos os repositórios <span id="repo-count"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPETÊNCIAS ============ -->
+    <section class="section" id="competencias" data-scene="competencias">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="cmd"><span class="ps1">daniel@df-os:~$</span> <span class="typed" data-cmd="cat skills.yml"></span><i class="caret"></i></p>
+          <h2 class="sec-title"><span class="idx">05</span><span data-decrypt>Competências</span></h2>
+        </header>
+        <div class="sec-out yaml">
+          <div class="y panel"><p class="y-k">seguranca:</p><ul><li>pentest <em># kali, metasploit, burp suite</em></li><li>análise de tráfego <em># wireshark</em></li><li>reconhecimento <em># nmap, osint</em></li><li>hardening linux</li><li>lgpd + iso 27001</li></ul></div>
+          <div class="y panel"><p class="y-k">cloud_devops:</p><ul><li>azure, aws</li><li>docker, kubernetes</li><li>github actions</li><li>ci/cd com security gates</li><li>administração linux</li></ul></div>
+          <div class="y panel"><p class="y-k">desenvolvimento:</p><ul><li>python <em># fastapi, django</em></li><li>typescript, node.js</li><li>react, next.js, vue</li><li>mysql, mongodb</li><li>tailwind css</li></ul></div>
+          <div class="y panel"><p class="y-k">ia_automacao:</p><ul><li>visão computacional <em># opencv, tensorflow</em></li><li>agentes e fluxos <em># n8n</em></li><li>llms <em># google gemini</em></li><li>supabase</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TERMINAL ============ -->
+    <section class="section" id="terminal" data-scene="terminal">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="cmd"><span class="ps1">daniel@df-os:~$</span> <span class="typed" data-cmd="ssh visitante@df-os"></span><i class="caret"></i></p>
+          <h2 class="sec-title"><span class="idx">06</span><span data-decrypt>Terminal</span></h2>
+          <p class="sec-sub">Um shell funcional. Digite <code>help</code>, ou tente <code>hack</code>, <code>matrix</code> e <code>sudo hire daniel</code>.</p>
+        </header>
+        <div class="sec-out">
+          <div class="term panel" id="term">
+            <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>visitante@df-os: ~</span><span class="enc">AES-256</span></div>
+            <div class="term-body" id="term-body" role="log" aria-live="polite"></div>
+            <form class="term-input" id="term-form" autocomplete="off">
+              <label for="term-in" class="ps1">visitante@df-os:~$</label>
+              <input id="term-in" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Comando" />
+            </form>
+          </div>
+          <div class="chips" id="term-chips">
+            <button type="button" data-cmd="help" data-sfx>help</button>
+            <button type="button" data-cmd="whoami" data-sfx>whoami</button>
+            <button type="button" data-cmd="projetos" data-sfx>projetos</button>
+            <button type="button" data-cmd="nmap" data-sfx>nmap</button>
+            <button type="button" data-cmd="hack" data-sfx>hack</button>
+            <button type="button" data-cmd="matrix" data-sfx>matrix</button>
+            <button type="button" data-cmd="sudo hire daniel" data-sfx>sudo hire daniel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section" id="contato" data-scene="contato">
+      <div class="wrap">
+        <header class="sec-head">
+          <p class="cmd"><span class="ps1">daniel@df-os:~$</span> <span class="typed" data-cmd="./canal-seguro --abrir"></span><i class="caret"></i></p>
+          <h2 class="sec-title"><span class="idx">07</span><span data-decrypt>Contato</span></h2>
+          <p class="sec-sub">Recrutando para DevSecOps, segurança ou cloud? Mande uma mensagem pelo canal abaixo. Ela chega direto na minha caixa de entrada.</p>
+        </header>
+        <div class="sec-out contact">
+          <form class="secure panel" id="contact-form" name="contato" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <input type="hidden" name="form-name" value="contato" />
+            <p class="hp"><label>Não preencha: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+            <div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span>canal-seguro.sh</span><span class="enc">E2E</span></div>
+            <div class="secure-body">
+              <label class="f"><span>&gt; nome</span><input name="name" required autocomplete="name" placeholder="seu nome" /></label>
+              <label class="f"><span>&gt; email</span><input name="email" type="email" required autocomplete="email" placeholder="voce@empresa.com" /></label>
+              <label class="f"><span>&gt; empresa / vaga</span><input name="company" autocomplete="organization" placeholder="opcional" /></label>
+              <label class="f f-area"><span>&gt; mensagem</span><textarea name="message" rows="4" required placeholder="conte sobre a vaga ou o projeto"></textarea></label>
+              <div class="secure-out" id="secure-out" aria-live="polite"></div>
+              <button class="btn btn-neon" type="submit" data-sfx>transmitir mensagem</button>
+            </div>
+          </form>
+          <div class="channels">
+            <p class="ch-title">outros canais</p>
+            <a class="ch panel" href="https://www.linkedin.com/in/daniel-felipe-8122711b9" target="_blank" rel="noopener" data-sfx><b>LinkedIn</b><span>perfil, currículo e recomendações</span></a>
+            <a class="ch panel" href="https://github.com/danfemarins" target="_blank" rel="noopener" data-sfx><b>GitHub</b><span>código e projetos pessoais</span></a>
+            <a class="ch panel" href="https://wa.me/5521981905306?text=Ol%C3%A1%20Daniel%2C%20vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener" data-sfx><b>WhatsApp</b><span>conversa rápida</span></a>
+            <p class="ch-note"><span class="ok">●</span> resposta em até 24h</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p><span class="ps1">daniel@df-os:~$</span> logout <span class="dim">// conexão encerrada</span></p>
+    <p class="dim">© <span id="year">2026</span> Daniel Felipe</p>
+  </footer>
+
+  <!-- ============ CONSOLE (quake style) ============ -->
+  <div class="console" id="console" aria-hidden="true" role="dialog" aria-label="Console">
+    <div class="term-body" id="console-body" role="log" aria-live="polite"></div>
+    <form class="term-input" id="console-form" autocomplete="off">
+      <label for="console-in" class="ps1">visitante@df-os:~$</label>
+      <input id="console-in" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Comando do console" />
+    </form>
+    <button class="console-close" type="button" data-close-console>fechar [esc]</button>
+  </div>
+
+  <div class="wake" id="wake" aria-live="assertive">
+    <p class="wake-title" id="wake-title" data-text=""></p>
+    <p class="wake-sub" id="wake-sub"></p>
+    <p class="wake-skip">clique para continuar</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>
