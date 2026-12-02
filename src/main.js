@@ -105,19 +105,7 @@ function measure() {
   });
 }
 const smooth = (t) => t * t * (3 - 2 * t);
-// On phones, size the binary face to the free space between the nav and the hero text
-// (mirrors the .hero-grid padding-top in style.css; camera fov 42 at z 7 -> half height 2.687)
-function mobileHeroKey() {
-  const h = window.innerHeight, w = window.innerWidth;
-  const short = h <= 700;
-  const textTop = Math.max(h * (short ? 0.33 : 0.4), short ? 205 : 250) - 26;
-  const top = 70;
-  const avail = Math.max(120, textTop - top);
-  const ppu = h / 2 / 2.687;
-  const s = Math.min(avail / (2.95 * ppu), (w * 0.8) / (2.6 * ppu));
-  return { x: 0, y: (h / 2 - (top + avail / 2)) / (h / 2), z: 0, s, fade: 1, grid: 0.7 };
-}
-const keyFor = (id, m) => (id === 'inicio' && m === 2 ? mobileHeroKey() : KEYS[id][m]);
+const keyFor = (id, m) => KEYS[id][m];
 function choreograph() {
   if (!scene || !anchors.length) return;
   const c = window.scrollY + window.innerHeight / 2;
@@ -136,7 +124,10 @@ const themeColors = () => {
   return [cs.getPropertyValue('--c1').trim(), cs.getPropertyValue('--c2').trim()];
 };
 
-const sceneReady = import('./scene.js').then(async ({ createScene }) => {
+// No 3D on phones / portrait tablets / landscape phones: the scene is never downloaded there.
+const no3d = isMobile() || window.matchMedia('(max-height: 520px)').matches;
+if (no3d) root.classList.add('no3d');
+const sceneReady = no3d ? Promise.resolve(null) : import('./scene.js').then(async ({ createScene }) => {
   scene = await createScene($('#webgl'), {
     mobile: isMobile(),
     reduced,
