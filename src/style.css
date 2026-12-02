@@ -438,6 +438,24 @@ html.no3d #webgl { display: none; }
   .socials { margin-top: 16px; gap: 8px; }
   .socials a { padding: 10px 12px; box-shadow: inset 0 0 0 1px var(--line); }
   .face-hud, .scroll-cue, .hero-hint { display: none; }
+
+  /* centred mobile layout: prose, titles and buttons centred; code-like blocks
+     (terminal, yaml, git log, form fields, key/value list) stay left-aligned */
+  .hero-text { text-align: center; }
+  .hero-text .lede { margin-inline: auto; }
+  .cta { margin-inline: auto; justify-content: center; }
+  .socials { justify-content: center; }
+  .sec-head { text-align: center; margin-inline: auto; }
+  .sec-title { justify-content: center; flex-wrap: wrap; gap: 8px 14px; }
+  .sec-sub { margin-inline: auto; }
+  .dossier { max-width: 420px; width: 100%; margin-inline: auto; }
+  .about-text > p { text-align: center; margin-inline: auto; }
+  .case-body { text-align: center; }
+  .case-body .tags { justify-content: center; }
+  .repos + .gh-all { display: flex; width: fit-content; margin-inline: auto; }
+  .chips { justify-content: center; }
+  .ch-title, .ch, .ch-note { text-align: center; }
+  .footer { justify-content: center; text-align: center; }
 }
 
 /* short phones (e.g. 360x640, SE): tighten the hero so it still fits */
