@@ -421,11 +421,11 @@ html.calm body.crash main { animation-name: crashShakeSoft; }
 html.calm body.crash .crt { animation: none; }
 @keyframes crashShakeSoft { 0% { transform: translate(-5px, 3px) skewX(2deg); filter: hue-rotate(90deg); } 50% { transform: translate(6px, -3px) skewX(-3deg); } 100% { transform: translate(-2px, 1px); } }
 html.calm .boot::after { animation: none; }
-/* Phones and portrait tablets: no 3D scene, plain single-column hero.
+/* Narrow layouts (phones, portrait tablets, narrow windows): single-column, centred.
+   Touch devices get html.no3d (no 3D scene); PCs always keep the 3D.
    Keep in sync with isMobile() in main.js. */
 html.no3d #webgl { display: none; }
 @media (max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 4/5) {
-  #webgl { display: none; }
   .hero { justify-content: center; min-height: 100vh; min-height: 100svh; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 88px; padding-bottom: 40px; }
   .ps { font-size: 12.5px; margin-bottom: 10px; }
@@ -456,11 +456,18 @@ html.no3d #webgl { display: none; }
   .chips { justify-content: center; }
   .ch-title, .ch, .ch-note { text-align: center; }
   .footer { justify-content: center; text-align: center; }
+
+  /* narrow PC window (3D on): binary face in the top third, text below */
+  html:not(.no3d) .hero { justify-content: flex-start; }
+  html:not(.no3d) .hero-grid { padding-top: max(40svh, 250px); padding-bottom: 28px; }
+  html:not(.no3d) .hero-hint { display: block; top: calc(max(40svh, 250px) - 24px); bottom: auto; left: 0; right: 0; transform: none; text-align: center; font-size: 11px; white-space: normal; padding-inline: var(--gutter); }
 }
 
 /* short phones (e.g. 360x640, SE): tighten the hero so it still fits */
 @media (max-width: 760px) and (max-height: 700px) {
   .hero-grid { padding-top: 76px; padding-bottom: 24px; }
+  html:not(.no3d) .hero-grid { padding-top: max(33svh, 205px); padding-bottom: 18px; }
+  html:not(.no3d) .hero-hint { top: calc(max(33svh, 205px) - 22px); }
   .hero-name { font-size: clamp(2.3rem, 12vw, 3.6rem); }
   .lede { font-size: 14px; }
   .role { margin: 10px 0 8px; }
@@ -469,8 +476,7 @@ html.no3d #webgl { display: none; }
 }
 /* phones in landscape (wide but very short): compact two-column hero */
 @media (min-width: 761px) and (max-height: 520px) {
-  #webgl { display: none; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  html.no3d .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .nav { height: 52px; }
   .hero-grid { padding-top: 62px; padding-bottom: 14px; }
   .ps { font-size: 12px; margin-bottom: 8px; }
