@@ -11,7 +11,8 @@ const reduced = false;
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (calm) root.classList.add('calm');
 const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
+// stacked layout = phones + portrait tablets (keep in sync with the CSS media query)
+const isMobile = () => window.matchMedia('(max-width: 760px), (max-width: 1100px) and (max-aspect-ratio: 4/5)').matches;
 const ss = {
   get: (k) => { try { return sessionStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* ignore */ } },
@@ -87,7 +88,7 @@ document.addEventListener('click', (e) => { if (e.target.closest('a[data-sfx], b
 let scene = null;
 const KEYS = {
   //               desktop                                                            mobile
-  inicio: ['face', { x: 0.42, y: 0, z: 0, s: 1.02, fade: 1, grid: 1 }, { x: 0, y: 0.56, z: 0, s: 0.64, fade: 1, grid: 0.7 }],
+  inicio: ['face', { x: 0.42, y: 0, z: 0, s: 1.02, fade: 1, grid: 1 }, { x: 0, y: 0.54, z: 0, s: 0.56, fade: 1, grid: 0.7 }],
   sobre: ['shield', { x: 0.74, y: -0.05, z: -1, s: 0.72, fade: 0.38, grid: 0 }, { x: 0, y: 0, z: -2, s: 0.6, fade: 0.16, grid: 0 }],
   experiencia: ['servers', { x: 0.64, y: 0, z: 0, s: 0.82, fade: 0.55, grid: 0 }, { x: 0, y: 0, z: -2, s: 0.6, fade: 0.18, grid: 0 }],
   projetos: ['globe', { x: 0, y: 0, z: -4, s: 1.7, fade: 0.22, grid: 0 }, { x: 0, y: 0, z: -4, s: 1.1, fade: 0.14, grid: 0 }],
@@ -104,6 +105,19 @@ function measure() {
   });
 }
 const smooth = (t) => t * t * (3 - 2 * t);
+// On phones, size the binary face to the free space between the nav and the hero text
+// (mirrors the .hero-grid padding-top in style.css; camera fov 42 at z 7 -> half height 2.687)
+function mobileHeroKey() {
+  const h = window.innerHeight, w = window.innerWidth;
+  const short = h <= 700;
+  const textTop = Math.max(h * (short ? 0.33 : 0.4), short ? 205 : 250) - 26;
+  const top = 70;
+  const avail = Math.max(120, textTop - top);
+  const ppu = h / 2 / 2.687;
+  const s = Math.min(avail / (2.95 * ppu), (w * 0.8) / (2.6 * ppu));
+  return { x: 0, y: (h / 2 - (top + avail / 2)) / (h / 2), z: 0, s, fade: 1, grid: 0.7 };
+}
+const keyFor = (id, m) => (id === 'inicio' && m === 2 ? mobileHeroKey() : KEYS[id][m]);
 function choreograph() {
   if (!scene || !anchors.length) return;
   const c = window.scrollY + window.innerHeight / 2;
@@ -111,7 +125,7 @@ function choreograph() {
   let a = anchors[0], b = anchors[0];
   for (let i = 0; i < anchors.length; i++) if (c >= anchors[i].c) { a = anchors[i]; b = anchors[i + 1] || anchors[i]; }
   const t = a === b ? 0 : smooth(Math.min(1, Math.max(0, (c - a.c) / (b.c - a.c))));
-  const A = KEYS[a.id][m], B = KEYS[b.id][m];
+  const A = keyFor(a.id, m), B = keyFor(b.id, m);
   const out = {};
   for (const k in A) out[k] = A[k] + (B[k] - A[k]) * t;
   out.shape = KEYS[t > 0.5 ? b.id : a.id][0];
