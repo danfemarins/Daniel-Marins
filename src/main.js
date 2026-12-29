@@ -219,7 +219,7 @@ $$('.sec-head').forEach((h) => headObs.observe(h));
    Hero
    ========================================================= */
 async function rolesLoop() {
-  const roles = ['DevSecOps Engineer', 'Pentester', 'Cloud & CI/CD', 'Automação com IA', 'Líder Técnico'];
+  const roles = ['DevSecOps Engineer', 'Pentester', 'Cloud & CI/CD', 'Automação com IA', 'Infraestrutura & Segurança'];
   const el = $('#role');
   for (let i = 0; ; i++) {
     const w = roles[i % roles.length];

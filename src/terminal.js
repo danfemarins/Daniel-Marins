@@ -27,7 +27,7 @@ const CERTS = {
 };
 const SKILLS = {
   seguranca: 'pentest, kali, metasploit, burp suite, wireshark, nmap, osint, hardening, lgpd/iso 27001',
-  cloud_devops: 'azure, aws, docker, kubernetes, github actions, ci/cd, linux',
+  cloud_devops: 'azure, aws, google cloud, docker, kubernetes, github actions, ci/cd, linux',
   dev: 'python, fastapi, django, typescript, node.js, react, next.js, vue, mysql, mongodb',
   ia_automacao: 'opencv, tensorflow, n8n, gemini, supabase',
 };
@@ -73,7 +73,7 @@ export function createTerminal({ body, form, input, shortcuts, hooks, prompt = '
     whoami: { d: 'quem é o Daniel', run: () => lines([
       '<span class="c1">Daniel Felipe</span> · DevSecOps Engineer · Rio de Janeiro, BR',
       'formação em Defesa Cibernética. segurança ofensiva + defensiva, cloud, CI/CD e automação com IA.',
-      '<span class="dim">atual: Líder Técnico @ GPS Rotas · Comitê Público @ IDCiber</span>',
+      '<span class="dim">atual: Gerente de Suporte Técnico @ GPS Rotas · Comitê Público @ IDCiber</span>',
     ]) },
     projetos: { d: 'projetos da empresa e pessoais', run: () => lines([
       '<span class="dim">STATUS  NOME                 DESCRIÇÃO</span>',
@@ -84,7 +84,7 @@ export function createTerminal({ body, form, input, shortcuts, hooks, prompt = '
     certificacoes: { d: 'certificações', run: () => lines(Object.entries(CERTS).map(([k, v]) => `<span class="c1">${k}:</span> ${esc(v)}`), 60) },
     skills: { d: 'stack técnica', run: () => lines(Object.entries(SKILLS).map(([k, v]) => `<span class="c1">${k}:</span> ${esc(v)}`), 60) },
     experiencia: { d: 'histórico profissional', run: () => lines([
-      '<span class="c3">*</span> <span class="c1">a3f9c21</span> <span class="c2">(HEAD)</span> Líder Técnico @ GPS Rotas <span class="dim">2025–hoje</span>',
+      '<span class="c3">*</span> <span class="c1">a3f9c21</span> <span class="c2">(HEAD)</span> Gerente de Suporte Técnico @ GPS Rotas <span class="dim">2024–hoje</span>',
       '<span class="c3">*</span> <span class="c1">7be1d04</span> Membro do Comitê Público @ IDCiber <span class="dim">2025–hoje</span>',
       '<span class="c3">*</span> <span class="c1">19c0e8f</span> Analista Cloud @ GPS Rotas Seguras <span class="dim">2023–2024</span>',
       '<span class="c3">*</span> <span class="c1">0d3f001</span> Formação em Defesa Cibernética',
