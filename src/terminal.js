@@ -9,13 +9,29 @@ const PROJECTS = [
   ['Genesis Chatbot IA', 'PROD', 'atendimento no WhatsApp com n8n + Gemini', ''],
   ['Portal Genesis RS', 'PROD', 'portal com vitrine, blog, console de APIs e IA', 'https://portalgenesisrs.com.br/'],
 ];
+const PERSONAL = [
+  ['Radar Ciber Brasil', 'notícias de ataques, CVEs e ferramentas de segurança', 'https://radar-ciber-brasil.web.app'],
+  ['Igreja On', 'plataforma com cultos, estudos e discipulado', 'https://igrejaon.com.br/'],
+  ['Igreja PDD', 'site da Igreja Projeto de Deus', 'https://igrejaprojetodedeus.com/'],
+  ['Spitch', 'assistente de voz para Windows', ''],
+  ['Kort', 'editor de vídeo com IA', ''],
+  ['Aurora', 'assistente de IA para VRChat', ''],
+  ['Hikari', 'catálogo de animes e mangás', ''],
+  ['Voice AWS', 'comandos de voz para a AWS', 'https://github.com/danfemarins/command_voice_aws_service'],
+];
+const CERTS = {
+  cloud_security: 'Azure: operações de segurança, identidade e acesso, rede e aplicativos (Escola do Trabalhador 4.0 | Microsoft)',
+  ofensiva_defensiva: 'CTF Operação Curupira 3.0, Ethical Hacker, Network Defense, Endpoint Security',
+  governanca: 'ISO/IEC 27001 Associate, Analista de Cibersegurança (Governança), Cybersecurity Awareness',
+  devops_ia: 'Engenharia de Prompt & Agents e Skills, DevOps & Agile Culture, Cybersecurity (FIAP)',
+};
 const SKILLS = {
   seguranca: 'pentest, kali, metasploit, burp suite, wireshark, nmap, osint, hardening, lgpd/iso 27001',
   cloud_devops: 'azure, aws, docker, kubernetes, github actions, ci/cd, linux',
   dev: 'python, fastapi, django, typescript, node.js, react, next.js, vue, mysql, mongodb',
   ia_automacao: 'opencv, tensorflow, n8n, gemini, supabase',
 };
-const SECTIONS = { inicio: 'inicio', home: 'inicio', sobre: 'sobre', about: 'sobre', experiencia: 'experiencia', exp: 'experiencia', projetos: 'projetos', projects: 'projetos', github: 'github', skills: 'competencias', competencias: 'competencias', terminal: 'terminal', contato: 'contato', contact: 'contato' };
+const SECTIONS = { inicio: 'inicio', home: 'inicio', sobre: 'sobre', about: 'sobre', experiencia: 'experiencia', exp: 'experiencia', projetos: 'projetos', projects: 'projetos', github: 'github', skills: 'competencias', competencias: 'competencias', certificacoes: 'certificacoes', certs: 'certificacoes', terminal: 'terminal', contato: 'contato', contact: 'contato' };
 
 export function createTerminal({ body, form, input, shortcuts, hooks, prompt = 'visitante@df-os:~$' }) {
   const history = [];
@@ -51,7 +67,7 @@ export function createTerminal({ body, form, input, shortcuts, hooks, prompt = '
   const cmds = {
     help: { d: 'lista os comandos', run: () => lines([
       ['<span class="c1">comandos disponíveis</span>'],
-      ...Object.entries(cmds).filter(([, c]) => c.d).map(([k, c]) => `  <span class="c2">${k.padEnd(12)}</span><span class="dim">${c.d}</span>`),
+      ...Object.entries(cmds).filter(([, c]) => c.d).map(([k, c]) => `  <span class="c2">${k.padEnd(14)}</span><span class="dim">${c.d}</span>`),
       ['<span class="dim">↑ ↓ histórico · tab autocompleta · ctrl+l limpa · ~ abre/fecha o console</span>'],
     ], 12) },
     whoami: { d: 'quem é o Daniel', run: () => lines([
@@ -59,10 +75,13 @@ export function createTerminal({ body, form, input, shortcuts, hooks, prompt = '
       'formação em Defesa Cibernética. segurança ofensiva + defensiva, cloud, CI/CD e automação com IA.',
       '<span class="dim">atual: Líder Técnico @ GPS Rotas · Comitê Público @ IDCiber</span>',
     ]) },
-    projetos: { d: 'projetos em produção', run: () => lines([
+    projetos: { d: 'projetos da empresa e pessoais', run: () => lines([
       '<span class="dim">STATUS  NOME                 DESCRIÇÃO</span>',
       ...PROJECTS.map(([n, st, d, u]) => `<span class="${st === 'PROD' ? 'ok' : 'warn'}">[${st}]</span>  <span class="c2">${esc(n.padEnd(20))}</span> ${esc(d)}${u ? ` <a href="${u}" target="_blank" rel="noopener">↗</a>` : ''}`),
+      '<span class="dim">PESSOAIS</span>',
+      ...PERSONAL.map(([n, d, u]) => `<span class="c1">[LAB ]</span>  <span class="c2">${esc(n.padEnd(20))}</span> ${esc(d)}${u ? ` <a href="${u}" target="_blank" rel="noopener">↗</a>` : ''}`),
     ], 70) },
+    certificacoes: { d: 'certificações', run: () => lines(Object.entries(CERTS).map(([k, v]) => `<span class="c1">${k}:</span> ${esc(v)}`), 60) },
     skills: { d: 'stack técnica', run: () => lines(Object.entries(SKILLS).map(([k, v]) => `<span class="c1">${k}:</span> ${esc(v)}`), 60) },
     experiencia: { d: 'histórico profissional', run: () => lines([
       '<span class="c3">*</span> <span class="c1">a3f9c21</span> <span class="c2">(HEAD)</span> Líder Técnico @ GPS Rotas <span class="dim">2025–hoje</span>',
@@ -121,7 +140,7 @@ export function createTerminal({ body, form, input, shortcuts, hooks, prompt = '
       print(`<span class="dim">→ /${s}</span>`);
       hooks.goto?.(s);
     } },
-    ls: { d: 'lista arquivos', run: () => print('<span class="c2">sobre/  experiencia/  projetos/  github/  competencias/  contato/</span>  curriculo.txt  .segredo') },
+    ls: { d: 'lista arquivos', run: () => print('<span class="c2">sobre/  experiencia/  projetos/  github/  competencias/  certificacoes/  contato/</span>  curriculo.txt  .segredo') },
     cat: { d: 'lê um arquivo', run: (a) => {
       const f = (a[0] || '').toLowerCase();
       if (f.startsWith('curriculo')) return cmds.whoami.run();
@@ -151,6 +170,7 @@ export function createTerminal({ body, form, input, shortcuts, hooks, prompt = '
   cmds.blue = cmds.azul;
   cmds.sobre = { ...cmds.whoami, d: '' };
   cmds.projects = { ...cmds.projetos, d: '' };
+  cmds.certs = { ...cmds.certificacoes, d: '' };
   cmds.contact = { ...cmds.contato, d: '' };
 
   async function run(raw) {

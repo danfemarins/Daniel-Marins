@@ -261,6 +261,18 @@ main, .footer { position: relative; z-index: 2; }
 .case-link { display: inline-block; margin-top: 18px; font-family: var(--mono); font-size: 13.5px; color: var(--c2); border-bottom: 1px solid rgba(var(--c2-rgb), .4); transition: color .2s, border-color .2s; }
 .case-link:hover { color: #fff; border-color: #fff; }
 
+/* Personal projects: compact cards */
+.sub-title { font-family: var(--mono); font-size: 18px; font-weight: 700; color: var(--text); margin: clamp(40px, 5vw, 64px) 0 20px; }
+.cases.mini { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.mini .case { display: flex; flex-direction: column; }
+.mini .case-body { flex: 1; display: flex; flex-direction: column; padding: 16px 18px 20px; }
+.mini .case h3 { font-size: 21px; }
+.mini .case-tag { font-size: 12.5px; margin: 5px 0 10px; }
+.mini .case-body > p:not(.case-meta):not(.case-tag) { font-size: 15px; line-height: 1.5; }
+.mini .tags { padding-top: 14px; margin-top: auto; }
+.mini .tags li { font-size: 11.5px; padding: 2px 7px; }
+.mini .case-link { font-size: 12.5px; margin-top: 14px; align-self: flex-start; }
+
 /* GitHub */
 .repos { font-family: var(--mono); font-size: 14px; padding: 6px 0; }
 .repo { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 5fr) minmax(0, 1.6fr); gap: 18px; padding: 14px 22px; border-bottom: 1px solid rgba(var(--c1-rgb), .1); transition: background-color .2s, color .2s; }
@@ -281,6 +293,9 @@ a.repo:hover .r-name { color: var(--c1); text-shadow: 0 0 10px rgba(var(--c1-rgb
 .y li { padding: 4px 0 4px 18px; position: relative; color: var(--text); }
 .y li::before { content: "-"; position: absolute; left: 0; color: var(--c1); }
 .y em { font-style: normal; color: var(--dim); display: block; font-size: 12.5px; }
+
+.certs a { color: var(--c1); transition: color .2s; }
+.certs a:hover { color: #fff; }
 
 /* Terminal */
 .term { max-width: 980px; font-family: var(--mono); }
@@ -343,8 +358,8 @@ body.glitching main { animation: pageGlitch .35s steps(2) 1; }
 @keyframes pageGlitch { 0% { transform: translate(0); filter: none; } 30% { transform: translate(-5px, 1px); filter: hue-rotate(60deg) saturate(2); } 60% { transform: translate(4px, -1px); } 100% { transform: none; filter: none; } }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1180px) { .tabs a i { display: none; } .tabs a { padding: 8px 8px; } .icon-lbl { display: none; } }
-@media (max-width: 1080px) { .yaml { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1300px) { .tabs a i { display: none; } .tabs a { padding: 8px 8px; } .icon-lbl { display: none; } }
+@media (max-width: 1080px) { .cases.mini { grid-template-columns: repeat(2, minmax(0, 1fr)); } .yaml { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 960px) {
   .burger { display: inline-flex; }
   .tabs { position: fixed; inset: 64px 0 auto; margin: 0; flex-direction: column; gap: 0; padding: 10px var(--gutter) 22px; background: rgba(5, 6, 10, .97); border-bottom: 1px solid var(--line); font-size: 18px;
@@ -365,6 +380,7 @@ body.glitching main { animation: pageGlitch .35s steps(2) 1; }
   .about { grid-template-columns: 1fr; }
   .dossier { max-width: 360px; }
   .kv div { grid-template-columns: 90px 1fr; }
+  .cases.mini { grid-template-columns: minmax(0, 1fr); }
   .repo { grid-template-columns: 1fr auto; gap: 2px 14px; padding: 12px 16px; }
   .repo .r-desc { grid-column: 1 / -1; grid-row: 2; font-size: 13px; }
   .repo-head .r-desc, .repo-head span:nth-child(2) { display: none; }
@@ -452,7 +468,9 @@ html.no3d #webgl { display: none; }
   .about-text > p { text-align: center; margin-inline: auto; }
   .case-body { text-align: center; }
   .case-body .tags { justify-content: center; }
-  .repos + .gh-all { display: flex; width: fit-content; margin-inline: auto; }
+  .mini .case-link { align-self: center; }
+  .sub-title { text-align: center; }
+  .repos + .gh-all, .certs + .gh-all { display: flex; width: fit-content; margin-inline: auto; }
   .chips { justify-content: center; }
   .ch-title, .ch, .ch-note { text-align: center; }
   .footer { justify-content: center; text-align: center; }

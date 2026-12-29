@@ -94,6 +94,7 @@ const KEYS = {
   projetos: ['globe', { x: 0, y: 0, z: -4, s: 1.7, fade: 0.22, grid: 0 }, { x: 0, y: 0, z: -4, s: 1.1, fade: 0.14, grid: 0 }],
   github: ['prompt', { x: 0.62, y: 0.05, z: 0, s: 0.72, fade: 0.5, grid: 0 }, { x: 0, y: 0, z: -2, s: 0.6, fade: 0.18, grid: 0 }],
   competencias: ['globe', { x: 0, y: 0, z: -4, s: 1.5, fade: 0.2, grid: 0 }, { x: 0, y: 0, z: -4, s: 1, fade: 0.14, grid: 0 }],
+  certificacoes: ['shield', { x: 0, y: 0, z: -4, s: 1.5, fade: 0.2, grid: 0 }, { x: 0, y: 0, z: -4, s: 1, fade: 0.14, grid: 0 }],
   terminal: ['prompt', { x: 0.7, y: 0.1, z: -0.5, s: 0.68, fade: 0.45, grid: 0 }, { x: 0, y: 0, z: -2, s: 0.6, fade: 0.16, grid: 0 }],
   contato: ['padlock', { x: 0.02, y: 0, z: -3.5, s: 1.3, fade: 0.25, grid: 0.5 }, { x: 0, y: 0, z: -3, s: 0.9, fade: 0.16, grid: 0.3 }],
 };
